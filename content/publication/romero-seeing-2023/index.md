@@ -6,6 +6,7 @@ authors:
 - Nick Luiken
 - Matteo Ravasi
 date: '2023-07-01'
+featured: true
 publishDate: '2025-08-07T10:39:03.233093Z'
 publication_types:
 - article-journal

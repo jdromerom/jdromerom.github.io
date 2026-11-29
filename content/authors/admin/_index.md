@@ -20,18 +20,18 @@ superuser: true
 highlight_name: true
 
 # Role/position/tagline
-role: Computational Geoscientist (AI & Deep Learning)
+role: Data Scientist (AI for Science) @ Equinor
 
 # Organizations/Affiliations to display in Biography blox
-# organizations:
-#   - name: OpenAI
-#     url: https://openai.com/
+organizations:
+  - name: Equinor
+    url: https://www.equinor.com/
 
 # Social network links
 # Need to use another icon? Simply download the SVG icon to your `assets/media/icons/` folder.
 profiles:
   - icon: at-symbol
-    url: 'mailto:juan.romeromurcia@kaust.edu.sa'
+    url: 'mailto:jdromerom15@gmail.com'
     label: E-mail me!
   - icon: brands/github
     url: https://github.com/jdromerom
@@ -50,10 +50,10 @@ interests:
   - Geophysics and Earth Sciences
 
 education:
-  - area: Ph.D. (c) Earth Science and Engineering (Machine Learning in Geoscience Track)
+  - area: Ph.D. in Earth Science and Engineering (Machine Learning in Geoscience Track)
     institution: KAUST
     date_start: 2023-04-01
-    date_end: 2026-01-01
+    date_end: 2026-05-01
   - area: M.Sc. in Earth Science and Engineering (Machine Learning in Geoscience Track)
     institution: KAUST
     date_start: 2021-08-15
@@ -67,11 +67,20 @@ education:
     date_end: 2018-10-01
 
 work:
+  - position: Data Scientist (AI for Science)
+    company_name: Equinor ASA - Bergen, Norway
+    company_url: https://www.equinor.com/
+    company_logo: 'equinor.svg'
+    date_start: 2026-06-01
+    date_end: ''
+    summary: |2-
+      - Build scalable ML pipelines and cloud tools for seismic data on OSDU and Azure, including benchmarking data formats for high-performance model training and developing web apps for seismic interpretation and QC.
+      - Develop generative AI and neural-compression methods for subsurface data, including well-conditioned generative facies models for history matching and neural representations that compress seismic volumes.
   - position: Data Assimilation Intern
     company_name: Equinor ASA - Bergen, Norway
     company_url: https://www.equinor.com/
     company_logo: 'equinor.svg'
-    date_start: 2024-12-01
+    date_start: 2024-11-01
     date_end: '2025-04-01'
     # summary: |2-
       # - Developed a novel high-resolution, deep learning–assisted Bayesian 4D seismic inversion approach, improving the detection of subsurface changes related to CO2 injection.
@@ -148,7 +157,7 @@ awards:
       Recognized for exceptional academic performance and impactful research contributions during doctoral studies.
   - title: Best Paper Award — The Leading Edge
     url: https://library.seg.org/doi/10.1190/tle42070457.1
-    date: '2024-08-24'
+    date: '2023-07-01'
     awarder: Society of Exploration Geophysicists
     icon: star
     summary: |
@@ -186,6 +195,6 @@ awards:
 <!-- ## About Me -->
 
 <!-- <div style="font-size: 1.15rem; line-height: 1.8;"> -->
-Hi, I’m Juan Romero, a Ph.D. candidate at KAUST specializing in AI for Science. I develop hybrid physics–deep learning frameworks for geophysical and optical imaging with a focus on probabilistic inverse problems. I'm driven by a passion for building intelligent systems that can help us better understand our perceived reality.
+Hi, I’m Juan Romero, a Data Scientist at Equinor in Bergen, Norway, where I build machine learning systems for scientific data, from scalable cloud pipelines to generative AI models for the subsurface. I earned my Ph.D. from KAUST in May 2026 with a thesis on deep priors for uncertainty-aware inverse problems, developing hybrid physics–deep learning methods (diffusion models, normalizing flows, implicit neural representations) for geophysical and optical imaging. I enjoy taking models from research all the way to production. I'm driven by a passion for building intelligent systems that can help us better understand our perceived reality.
 
 <!-- </div> -->

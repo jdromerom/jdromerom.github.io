@@ -60,21 +60,20 @@ sections:
   #       Please reach out to collaborate 😃
   #   design:
   #     columns: '1'
-  # - block: collection
-  #   id: papers
-  #   content:
-  #     title: Featured Publications
-  #     filters:
-  #       folders:
-  #         - publication
-  #       featured_only: true
-  #   design:
-  #     view: article-grid
-  #     columns: 2
   - block: collection
     id: papers
     content:
-      title: Recent Publications
+      title: Featured Publications
+      filters:
+        folders:
+          - publication
+        featured_only: true
+    design:
+      view: card
+  - block: collection
+    id: all-papers
+    content:
+      title: All Publications
       text: ""
       filters:
         folders:

@@ -5,6 +5,7 @@ authors:
 - Wolfgang Heidrich
 - Matteo Ravasi
 date: '2025-09-01'
+featured: true
 publishDate: '2025-08-07T10:45:03.190612Z'
 publication_types:
 - article-journal

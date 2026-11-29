@@ -14,8 +14,8 @@ marketing:
     site_type: Person
     local_business_type: ''
     org_name: ''
-    description: 'The highly-customizable Hugo Academic theme powered by Hugo Blox Builder. Easily create your personal academic website.'
-    twitter: 'GetResearchDev'
+    description: 'Juan Romero — Data Scientist at Equinor building machine learning systems for scientific data: generative AI, uncertainty quantification, scalable ML pipelines, and inverse problems in geophysics and imaging.'
+    twitter: ''
   analytics:
     google_analytics: ''
     baidu_tongji: ''
