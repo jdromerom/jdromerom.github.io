@@ -1,0 +1,20 @@
+/* Site-specific overrides. The theme loads this file (assets/css/custom.css) after its own styles. */
+
+/* Solid fallback behind the CV button's gradient for browsers without `in oklab` gradient support. */
+.resume-biography a[href$="resume.pdf"] {
+  background-color: var(--color-primary-600);
+}
+
+/* Alternating section band (set `design.css_class: section-alt` on a homepage section). */
+.section-alt {
+  background-color: var(--color-gray-50);
+}
+.dark .section-alt {
+  background-color: rgb(255 255 255 / 0.025);
+}
+
+/* Education cards in the biography: the theme's large titles wrap badly in three narrow columns. */
+.resume-biography .grid > div p.text-xl {
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}

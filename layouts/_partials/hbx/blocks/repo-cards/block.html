@@ -1,0 +1,46 @@
+{{/* Repository cards. Data: content.items = [{name, url, description, tags: [..], paper: <publication folder>}],
+     optional content.more = {text, url} for a trailing "see more" card. */}}
+{{ $page := .wcPage }}
+{{ $block := .wcBlock }}
+
+<div class="mx-auto max-w-6xl px-6">
+  {{ with $block.content.title }}
+    <h2 class="mb-4 text-center text-3xl font-bold text-gray-900 dark:text-white">{{ . | emojify | $page.RenderString }}</h2>
+  {{ end }}
+  {{ with $block.content.text }}
+    <p class="mx-auto mb-10 max-w-prose text-center text-gray-600 dark:text-gray-300">{{ . | emojify | $page.RenderString }}</p>
+  {{ end }}
+  <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    {{ range $block.content.items }}
+      {{ $paper := "" }}
+      {{ with .paper }}
+        {{ $paper = site.GetPage (printf "/publication/%s" .) }}
+        {{ if not $paper }}{{ warnf "repo-cards: publication %q not found" . }}{{ end }}
+      {{ end }}
+      <div class="flex flex-col rounded-xl border border-gray-200 bg-white p-5 shadow-sm transition-shadow hover:shadow-md dark:border-gray-700 dark:bg-gray-800/60">
+        <h3 class="flex items-center gap-2 text-lg font-semibold text-gray-900 dark:text-white">
+          {{ partial "functions/get_icon" (dict "name" "brands/github" "attributes" "class='h-5 w-5 shrink-0 text-gray-500 dark:text-gray-400'") }}
+          <a href="{{ .url }}" target="_blank" rel="noopener" class="hover:text-primary-700 dark:hover:text-primary-300">{{ .name }}</a>
+        </h3>
+        <p class="mt-2 flex-1 text-sm leading-relaxed text-gray-600 dark:text-gray-300">{{ .description | markdownify }}</p>
+        {{ with .tags }}
+          <ul class="mt-4 flex flex-wrap gap-1.5">
+            {{ range . }}
+              <li class="rounded-md bg-primary-50 px-2 py-0.5 text-xs font-medium text-primary-800 dark:bg-primary-900/40 dark:text-primary-200">{{ . }}</li>
+            {{ end }}
+          </ul>
+        {{ end }}
+        <div class="mt-4 flex gap-4 border-t border-gray-100 pt-3 text-sm font-medium dark:border-gray-700">
+          <a href="{{ .url }}" target="_blank" rel="noopener" class="text-primary-700 hover:underline dark:text-primary-300">Code</a>
+          {{ with $paper }}<a href="{{ .RelPermalink }}" class="text-primary-700 hover:underline dark:text-primary-300">Paper</a>{{ end }}
+        </div>
+      </div>
+    {{ end }}
+    {{ with $block.content.more }}
+      <a href="{{ .url }}" target="_blank" rel="noopener"
+         class="flex min-h-40 items-center justify-center rounded-xl border-2 border-dashed border-gray-300 p-5 text-center font-medium text-gray-600 transition-colors hover:border-primary-400 hover:text-primary-700 dark:border-gray-600 dark:text-gray-300 dark:hover:text-primary-300">
+        {{ .text }} →
+      </a>
+    {{ end }}
+  </div>
+</div>

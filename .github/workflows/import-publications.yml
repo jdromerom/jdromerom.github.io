@@ -6,13 +6,9 @@ permissions:
   contents: write
   pull-requests: write
 
-# Run workflow when a `.bib` file is added or updated in the `data/` folder
+# Manual only: publication pages in `content/publication/` are curated by hand, so the importer
+# (which opens a PR with pages generated from `publications.bib`) runs only when triggered from the Actions tab.
 on:
-  push:
-    branches: ['main']
-    paths: ['publications.bib']
-
-  # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
 # Prevent concurrent runs of this workflow

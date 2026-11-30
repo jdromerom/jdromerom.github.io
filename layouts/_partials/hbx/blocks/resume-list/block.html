@@ -1,0 +1,44 @@
+{{/* Compact dated lists (e.g. awards, service) read from the author profile.
+     Data: content.username (default "admin"), content.lists = [{heading, field}] where `field` is a list in the profile.
+     Items: {title, url, awarder, summary, date | date_start + date_end}. */}}
+{{ $page := .wcPage }}
+{{ $block := .wcBlock }}
+{{ $author := $block.content.username | default "admin" }}
+{{ $person_page := site.GetPage (printf "/authors/%s" $author) }}
+{{ if not $person_page }}{{ errorf "resume-list: no author page at /authors/%s" $author }}{{ end }}
+
+<div class="mx-auto max-w-3xl px-6">
+  {{ with $block.content.title }}
+    <h2 class="mb-8 text-center text-3xl font-bold text-gray-900 dark:text-white">{{ . | emojify | $page.RenderString }}</h2>
+  {{ end }}
+  {{ range $i, $list := $block.content.lists }}
+    {{ with $list.heading }}
+      <h3 class="{{ if gt $i 0 }}mt-12 {{ end }}mb-2 text-sm font-semibold uppercase tracking-wide text-primary-700 dark:text-primary-300">{{ . }}</h3>
+    {{ end }}
+    <ul class="divide-y divide-gray-200 dark:divide-gray-700">
+      {{ range index $person_page.Params $list.field }}
+        {{ $when := "" }}
+        {{ if .date }}
+          {{ $when = (time .date).Format "2006" }}
+        {{ else if .date_start }}
+          {{ $start := (time .date_start).Format "2006" }}
+          {{ $end := i18n "present" | default "Present" }}
+          {{ with .date_end }}{{ $end = (time .).Format "2006" }}{{ end }}
+          {{ $when = cond (eq $start $end) $start (printf "%s – %s" $start $end) }}
+        {{ end }}
+        <li class="flex flex-col gap-1 py-4 sm:flex-row sm:gap-6">
+          <div class="shrink-0 text-sm font-medium tabular-nums text-gray-500 sm:w-28 sm:pt-0.5 dark:text-gray-400">{{ $when }}</div>
+          <div class="min-w-0">
+            <p class="font-semibold text-gray-900 dark:text-white">
+              {{ with .url }}<a href="{{ . }}" target="_blank" rel="noopener" class="hover:text-primary-700 hover:underline dark:hover:text-primary-300">{{ end }}
+              {{- .title | markdownify -}}
+              {{ if .url }}</a>{{ end }}
+            </p>
+            {{ with .awarder }}<p class="text-sm text-gray-600 dark:text-gray-300">{{ . | markdownify }}</p>{{ end }}
+            {{ with .summary }}<p class="mt-1 text-sm text-gray-500 dark:text-gray-400">{{ . | markdownify }}</p>{{ end }}
+          </div>
+        </li>
+      {{ end }}
+    </ul>
+  {{ end }}
+</div>

@@ -1,0 +1,57 @@
+{{/* Experience timeline with company logos (overrides the theme's `resume-experience` block).
+     Reads `work` from the author profile (content.username, default "admin"). Education is shown in the biography, so it is not repeated here.
+     Item fields: position, company_name, company_note, company_url, company_logo (path inside assets/media/), location,
+     date_start, date_end (empty = present), summary (Markdown paragraph). */}}
+{{ $page := .wcPage }}
+{{ $block := .wcBlock }}
+{{ $author := $block.content.username | default "admin" }}
+{{ $person_page := site.GetPage (printf "/authors/%s" $author) }}
+{{ if not $person_page }}{{ errorf "resume-experience: no author page at /authors/%s" $author }}{{ end }}
+{{ $date_format := $block.design.date_format | default "January 2006" }}
+{{ $items := $person_page.Params.work }}
+
+<div class="mx-auto w-full max-w-3xl px-6">
+  <h2 class="mb-10 text-center text-3xl font-bold text-gray-900 dark:text-white">{{ $block.content.title | default (i18n "experience") | default "Experience" }}</h2>
+  <ol>
+    {{ range $i, $item := $items }}
+      {{ $is_last := eq (add $i 1) (len $items) }}
+      <li class="flex gap-4 sm:gap-5">
+        {{/* Logo column, with a connector line down to the next entry */}}
+        <div class="flex shrink-0 flex-col items-center">
+          {{ $logo := "" }}
+          {{ with .company_logo }}
+            {{ $logo = resources.Get (printf "media/%s" .) }}
+            {{ if not $logo }}{{ warnf "resume-experience: logo not found at assets/media/%s" . }}{{ end }}
+          {{ end }}
+          <div class="flex h-12 w-12 items-center justify-center overflow-hidden rounded-xl bg-white p-1.5 shadow-sm ring-1 ring-gray-200 sm:h-14 sm:w-14 dark:ring-gray-700">
+            {{ with $logo }}
+              {{ $img := .Process "fit 112x112 webp" }}
+              <img src="{{ $img.RelPermalink }}" width="{{ div $img.Width 2 }}" height="{{ div $img.Height 2 }}" alt="{{ $item.company_name }} logo" loading="lazy" class="h-full w-full object-contain">
+            {{ else }}
+              {{ partial "functions/get_icon" (dict "name" "briefcase" "attributes" "class='h-6 w-6 text-primary-700 dark:text-primary-400'") }}
+            {{ end }}
+          </div>
+          {{ if not $is_last }}<div class="my-2 w-px grow bg-gray-200 dark:bg-gray-700" aria-hidden="true"></div>{{ end }}
+        </div>
+
+        <div class="min-w-0 {{ if not $is_last }}pb-10{{ end }}">
+          <h3 class="text-lg font-semibold leading-snug text-gray-900 dark:text-white">{{ .position }}</h3>
+          <p class="mt-0.5 text-sm text-gray-700 dark:text-gray-200">
+            {{ with .company_url }}<a href="{{ . }}" target="_blank" rel="noopener" class="font-medium hover:text-primary-700 hover:underline dark:hover:text-primary-300">{{ else }}<span class="font-medium">{{ end }}
+            {{- .company_name -}}
+            {{ if .company_url }}</a>{{ else }}</span>{{ end }}
+            {{- with .company_note }} <span class="text-gray-500 dark:text-gray-400">({{ . }})</span>{{ end }}
+            {{- with .location }} <span class="text-gray-500 dark:text-gray-400">· {{ . }}</span>{{ end }}
+          </p>
+          <p class="mt-0.5 text-sm tabular-nums text-gray-500 dark:text-gray-400">
+            {{ with .date_start }}<time datetime="{{ (time .).Format "2006-01" }}">{{ (time .) | time.Format $date_format }}</time> – {{ end -}}
+            {{ with .date_end }}<time datetime="{{ (time .).Format "2006-01" }}">{{ (time .) | time.Format $date_format }}</time>{{ else }}{{ i18n "present" | default "Present" }}{{ end }}
+          </p>
+          {{ with .summary }}
+            <p class="mt-2 text-base leading-relaxed text-gray-600 dark:text-gray-300">{{ . | $page.RenderString }}</p>
+          {{ end }}
+        </div>
+      </li>
+    {{ end }}
+  </ol>
+</div>

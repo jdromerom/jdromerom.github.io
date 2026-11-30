@@ -1,0 +1,21 @@
+{{/* Skill groups: a grid of labelled skill lists. Data: content.groups = [{name, items: [..]}] */}}
+{{ $page := .wcPage }}
+{{ $block := .wcBlock }}
+
+<div class="mx-auto max-w-6xl px-6">
+  {{ with $block.content.title }}
+    <h2 class="mb-10 text-center text-3xl font-bold text-gray-900 dark:text-white">{{ . | emojify | $page.RenderString }}</h2>
+  {{ end }}
+  <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    {{ range $block.content.groups }}
+      <div class="rounded-xl border border-gray-200 bg-white p-5 shadow-sm dark:border-gray-700 dark:bg-gray-800/60">
+        <h3 class="mb-3 text-sm font-semibold uppercase tracking-wide text-primary-700 dark:text-primary-300">{{ .name }}</h3>
+        <ul class="flex flex-wrap gap-2">
+          {{ range .items }}
+            <li class="rounded-full bg-gray-100 px-3 py-1 text-sm text-gray-700 dark:bg-gray-700/70 dark:text-gray-200">{{ . | $page.RenderString }}</li>
+          {{ end }}
+        </ul>
+      </div>
+    {{ end }}
+  </div>
+</div>

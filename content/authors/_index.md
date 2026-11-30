@@ -1,9 +1,9 @@
 ---
-# To publish author profile pages, remove all the `_build` and `cascade` settings below.
-_build:
+# Author profile pages are not published; the profile data feeds the homepage blocks.
+build:
   render: never
 cascade:
-  _build:
+  build:
     render: never
     list: always
 ---

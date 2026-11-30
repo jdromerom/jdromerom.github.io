@@ -1,20 +1,19 @@
 ---
 title: Robust joint inversion and segmentation of 4D seismic data
 authors:
-- Juan Romero
+- admin
 - Matteo Ravasi
 - Nick Luiken
 date: '2022-08-01'
-publishDate: '2025-08-07T10:39:03.282281Z'
 publication_types:
-- chapter
-publication: '*Second International Meeting for Applied Geoscience & Energy*'
-# doi: 10.1190/image2022-3737749.1
+- paper-conference
+publication: '*Second International Meeting for Applied Geoscience & Energy (IMAGE)*, Houston,
+  USA, 3414–3418'
 tags:
-- 4D seismic monitoring
-- regularization
-- segmentation
-- seismic inversion
-- time-lapse
-url_pdf: https://library.seg.org/doi/abs/10.1190/image2022-3737749.1
+- Time-lapse seismic
+- Segmentation
+- Convex optimization
+links:
+- type: doi
+  url: https://doi.org/10.1190/image2022-3737749.1
 ---

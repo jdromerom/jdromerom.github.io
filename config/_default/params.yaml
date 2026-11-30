@@ -14,7 +14,7 @@ marketing:
     site_type: Person
     local_business_type: ''
     org_name: ''
-    description: 'Juan Romero — Data Scientist at Equinor building machine learning systems for scientific data: generative AI, uncertainty quantification, scalable ML pipelines, and inverse problems in geophysics and imaging.'
+    description: 'Juan Romero is a Senior Data Scientist at Equinor in Bergen, Norway, building machine learning systems for subsurface and scientific data: generative AI, uncertainty quantification, ML pipelines and inverse problems.'
     twitter: ''
   analytics:
     google_analytics: ''
@@ -32,15 +32,20 @@ header:
     enable: true
     block: 'navbar'
     fixed_to_top: true
-    show_search: true
+    # Search needs a Pagefind index, which this site does not build
+    show_search: false
     show_theme_chooser: true
     logo:
       text: 'Juan Romero'
+    button:
+      enable: true
+      text: CV
+      url: /uploads/resume.pdf
 
 # Site footer
 footer:
   copyright:
-    notice: '© {year} Me. This work is licensed under {license}'
+    notice: '© {year} Juan Romero. This work is licensed under {license}'
     license:
       enable: true
       allow_derivatives: false
